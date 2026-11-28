@@ -16,26 +16,6 @@ import "github.com/shoenig/lang"
 
 ### Examples
 
-##### Critical
-
-Use `lang.Critical` to hold a mutex lock and execute a function.
-
-```go
-lang.Critical(lock, func() {
-  shared += 1
-})
-```
-
-Use `lang.CriticalGet` to hold a mutex lock and execute a function with a return
-value.
-
-```go
-v := lang.CriticalGet[int](lock, func() int {
-  shared += 1
-  return shared
-})
-```
-
 ##### Map
 
 Use `lang.Map` to apply a function across all elements of a slice.
@@ -52,7 +32,7 @@ Use `lang.Invert` to turn a `slice` into a `map` keyed by one of the fields
 of the slice element structs.
 
 ```go
-byNames := lang.Map[Person, string](people, func(p Person) string {
+m := lang.Invert[Person, string](people, func(p Person) string {
   return p.Name
 })
 ```
@@ -103,6 +83,26 @@ Use `lang.Pair` to conveniently associate two types together.
 
 ```go
 p := lang.Pair[string, int]{A: "bob", B: 42}
+```
+
+##### Critical
+
+Use `lang.Critical` to hold a mutex lock and execute a function.
+
+```go
+lang.Critical(lock, func() {
+  shared += 1
+})
+```
+
+Use `lang.CriticalGet` to hold a mutex lock and execute a function with a return
+value.
+
+```go
+v := lang.CriticalGet[int](lock, func() int {
+  shared += 1
+  return shared
+})
 ```
 
 ### Contributing

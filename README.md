@@ -68,7 +68,7 @@ return _up to_ N elements, gracefully handling slices that may have fewer than N
 best := lang.Head[string](items, 3)
 ```
 
-#### Tail
+##### Tail
 
 Use `lang.Tail` to get a sub-slice of the last N elements of another slice. `lang.Tail` will
 return _up to_ N elements, gracefully handling slices that may have fewer than N elements.

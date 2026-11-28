@@ -46,6 +46,17 @@ conversion := lang.Map[int, string](originals, func(i int) string {
 })
 ```
 
+##### Invert
+
+Use `lang.Invert` to turn a `slice` into a `map` keyed by one of the fields
+of the slice element structs.
+
+```go
+byNames := lang.Map[Person, string](people, func(p Person) string {
+  return p.Name
+})
+```
+
 ##### Filter / FilterFunc
 
 Use `lang.Filter` or `lang.FilterFunc` to remove elements from a slice.

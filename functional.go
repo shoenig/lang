@@ -15,6 +15,16 @@ func Map[A, B any](input []A, f func(A) B) []B {
 	return result
 }
 
+// Invert applies f to every A element in input to create a map of B to A.
+func Invert[A any, B comparable](input []A, f func(A) B) map[B]A {
+	result := make(map[B]A, len(input))
+	for i := range len(input) {
+		k := f(input[i])
+		result[k] = input[i]
+	}
+	return result
+}
+
 // FilterFunc uses f to remove elements from input.
 // If f returns true for an element, that element is not included in the result.
 //

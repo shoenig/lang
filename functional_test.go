@@ -4,6 +4,7 @@
 package lang
 
 import (
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -31,6 +32,49 @@ func TestMap(t *testing.T) {
 		result := Map(input, strconv.Itoa)
 
 		if !slices.Equal(exp, result) {
+			t.FailNow()
+		}
+	})
+}
+
+func TestInvert(t *testing.T) {
+	t.Parallel()
+
+	type person struct {
+		name string
+		age  int
+	}
+
+	f := func(p person) string {
+		return p.name
+	}
+
+	t.Run("empty", func(t *testing.T) {
+		input := []person{}
+		exp := map[string]person{}
+
+		result := Invert(input, f)
+
+		if !maps.Equal(exp, result) {
+			t.FailNow()
+		}
+	})
+
+	t.Run("full", func(t *testing.T) {
+		input := []person{
+			{"alice", 32},
+			{"bob", 34},
+			{"carl", 28},
+		}
+		exp := map[string]person{
+			"alice": {name: "alice", age: 32},
+			"bob":   {name: "bob", age: 34},
+			"carl":  {name: "carl", age: 28},
+		}
+
+		result := Invert(input, f)
+
+		if !maps.Equal(exp, result) {
 			t.FailNow()
 		}
 	})
